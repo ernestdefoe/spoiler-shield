@@ -2,8 +2,8 @@
 
 namespace ErnestDefoe\SpoilerShield\Integration;
 
-use Ernestdefoe\Anthology\Chapter;
-use Ernestdefoe\Anthology\Series;
+use ErnestDefoe\Anthology\Chapter;
+use ErnestDefoe\Anthology\Series;
 use ErnestDefoe\SpoilerShield\Gate;
 use ErnestDefoe\SpoilerShield\MarkStore;
 use ErnestDefoe\SpoilerShield\MarkWriter;

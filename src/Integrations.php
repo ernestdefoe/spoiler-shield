@@ -13,12 +13,12 @@ final class Integrations
 
     public function marquee(): bool
     {
-        return class_exists(\Ernestdefoe\Marquee\Media::class) && $this->extensions->isEnabled('ernestdefoe-marquee');
+        return class_exists(\ErnestDefoe\Marquee\Media::class) && $this->extensions->isEnabled('ernestdefoe-marquee');
     }
 
     public function anthology(): bool
     {
-        return class_exists(\Ernestdefoe\Anthology\Chapter::class) && $this->extensions->isEnabled('ernestdefoe-anthology');
+        return class_exists(\ErnestDefoe\Anthology\Chapter::class) && $this->extensions->isEnabled('ernestdefoe-anthology');
     }
 
     public function panels(): bool
@@ -28,7 +28,7 @@ final class Integrations
 
     public function curio(): bool
     {
-        return class_exists(\Ernestdefoe\Curio\Item::class) && $this->extensions->isEnabled('ernestdefoe-curio');
+        return class_exists(\ErnestDefoe\Curio\Item::class) && $this->extensions->isEnabled('ernestdefoe-curio');
     }
 
     public function tags(): bool

@@ -41,13 +41,13 @@ class Provider extends AbstractServiceProvider
         \Flarum\Post\CommentPost::saving(fn (\Flarum\Post\Post $post) => $this->container->make(MarkWriter::class)->postMoving($post));
 
         // Anthology may be absent: only then are its classes missing, and nothing of it ever saves.
-        if (class_exists(\Ernestdefoe\Anthology\Chapter::class)) {
-            \Ernestdefoe\Anthology\Chapter::saved(fn ($chapter) => AnthologyChapters::saved($chapter));
-            \Ernestdefoe\Anthology\Chapter::deleted(fn ($chapter) => AnthologyChapters::deleted($chapter));
+        if (class_exists(\ErnestDefoe\Anthology\Chapter::class)) {
+            \ErnestDefoe\Anthology\Chapter::saved(fn ($chapter) => AnthologyChapters::saved($chapter));
+            \ErnestDefoe\Anthology\Chapter::deleted(fn ($chapter) => AnthologyChapters::deleted($chapter));
             \Flarum\Discussion\UserState::saving(fn ($state) => AnthologyChapters::reading($state));
         }
-        if (class_exists(\Ernestdefoe\Anthology\Series::class)) {
-            \Ernestdefoe\Anthology\Series::deleting(fn ($series) => AnthologyChapters::seriesDeleting($series));
+        if (class_exists(\ErnestDefoe\Anthology\Series::class)) {
+            \ErnestDefoe\Anthology\Series::deleting(fn ($series) => AnthologyChapters::seriesDeleting($series));
         }
         // Panels too (its hooks check it's switched on): a chapter's discussion follows the chapter.
         if (class_exists(\ErnestDefoe\Panels\Model\Chapter::class)) {

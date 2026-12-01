@@ -3,7 +3,7 @@
 namespace ErnestDefoe\SpoilerShield\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Anthology\Chapter;
+use ErnestDefoe\Anthology\Chapter;
 use Flarum\Discussion\Discussion;
 use Flarum\Post\Post;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
@@ -248,7 +248,7 @@ class IntegrationsTest extends TestCase
         // A chapter taken out of the series keeps its replies' places; a deleted series takes its stamps with it.
         Chapter::query()->find(21)->delete();
         $this->assertSame('an:1', $reply->fresh()->spoiler_work);
-        \Ernestdefoe\Anthology\Series::query()->find(1)->delete();
+        \ErnestDefoe\Anthology\Series::query()->find(1)->delete();
         $this->assertNull($reply->fresh()->spoiler_work);
     }
 

@@ -34,6 +34,11 @@
         "php": "^8.3",
         "flarum/core": "^2.0"
     },
+    "conflict": {
+        "ernestdefoe/anthology": "<1.3.1",
+        "ernestdefoe/curio": "<1.28.3",
+        "ernestdefoe/marquee": "<1.26.4"
+    },
     "autoload": {
         "psr-4": {
             "ErnestDefoe\\SpoilerShield\\": "src/"
