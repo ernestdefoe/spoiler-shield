@@ -4,8 +4,8 @@ namespace ErnestDefoe\SpoilerShield;
 
 use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\User\User;
-use Illuminate\Database\ConnectionInterface;
 use Illuminate\Contracts\Session\Session;
+use Illuminate\Database\ConnectionInterface;
 
 /**
  * The one place that decides what a viewer may read. Everything that shows a

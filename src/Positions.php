@@ -157,6 +157,7 @@ final class Positions
 
         return $out;
     }
+
     /**
      * Panels keeps its own read marks (`panel_reads`, one row per finished
      * chapter): a member's place is the highest chapter they finished, and the

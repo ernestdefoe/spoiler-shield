@@ -3,10 +3,10 @@
 namespace ErnestDefoe\SpoilerShield\Api;
 
 use ErnestDefoe\SpoilerShield\Integrations;
-use ErnestDefoe\SpoilerShield\Ladders;
 use ErnestDefoe\SpoilerShield\Labels;
-use ErnestDefoe\SpoilerShield\MarkWriter;
+use ErnestDefoe\SpoilerShield\Ladders;
 use ErnestDefoe\SpoilerShield\Marks;
+use ErnestDefoe\SpoilerShield\MarkWriter;
 use ErnestDefoe\SpoilerShield\Positions;
 use ErnestDefoe\SpoilerShield\Work;
 use ErnestDefoe\SpoilerShield\Works;
@@ -24,7 +24,7 @@ use Psr\Http\Server\RequestHandlerInterface;
  * GET    /api/spoiler-shield/works/{key}       one, with its ladder and where I'm up to
  * POST   /api/spoiler-shield/works             define a work here (members, by default)
  * PATCH  /api/spoiler-shield/works/{id}        its owner, or a moderator
- * DELETE /api/spoiler-shield/works/{id}        the same; its marks go with it
+ * DELETE /api/spoiler-shield/works/{id}        the same; its marks go with it.
  */
 class WorksController implements RequestHandlerInterface
 {

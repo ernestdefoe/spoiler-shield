@@ -4,8 +4,8 @@ namespace ErnestDefoe\SpoilerShield;
 
 use ErnestDefoe\SpoilerShield\Integration\AnthologyChapters;
 use ErnestDefoe\SpoilerShield\Integration\PanelsChapters;
-use Flarum\Discussion\Discussion;
 use ErnestDefoe\SpoilerShield\Notification\GatedEmailDriver;
+use Flarum\Discussion\Discussion;
 use Flarum\Foundation\AbstractServiceProvider;
 use Flarum\Notification\NotificationSyncer;
 
