@@ -49,7 +49,9 @@ export default class WorkModal extends FormModal<Attrs> {
   }
 
   content() {
-    const tags = app.forum.attribute('spoilerShieldCanManageWorks') ? (app.store.all('tags') as any[]) : [];
+    // Tags is optional: without it there is nothing to offer.
+    const tagsOn = 'flarum-tags' in ((window as any).flarum.extensions ?? {});
+    const tags = tagsOn && app.forum.attribute('spoilerShieldCanManageWorks') ? (app.store.all('tags') as any[]) : [];
 
     return (
       <div className="Modal-body">

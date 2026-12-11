@@ -42,17 +42,17 @@ class Provider extends AbstractServiceProvider
 
         // Anthology may be absent: only then are its classes missing, and nothing of it ever saves.
         if (class_exists(\ErnestDefoe\Anthology\Chapter::class)) {
-            \ErnestDefoe\Anthology\Chapter::saved(fn ($chapter) => AnthologyChapters::saved($chapter));
-            \ErnestDefoe\Anthology\Chapter::deleted(fn ($chapter) => AnthologyChapters::deleted($chapter));
-            \Flarum\Discussion\UserState::saving(fn ($state) => AnthologyChapters::reading($state));
+            \ErnestDefoe\Anthology\Chapter::saved(fn ($chapter) => $this->container->make(AnthologyChapters::class)->saved($chapter));
+            \ErnestDefoe\Anthology\Chapter::deleted(fn ($chapter) => $this->container->make(AnthologyChapters::class)->deleted($chapter));
+            \Flarum\Discussion\UserState::saving(fn ($state) => $this->container->make(AnthologyChapters::class)->reading($state));
         }
         if (class_exists(\ErnestDefoe\Anthology\Series::class)) {
-            \ErnestDefoe\Anthology\Series::deleting(fn ($series) => AnthologyChapters::seriesDeleting($series));
+            \ErnestDefoe\Anthology\Series::deleting(fn ($series) => $this->container->make(AnthologyChapters::class)->seriesDeleting($series));
         }
         // Panels too (its hooks check it's switched on): a chapter's discussion follows the chapter.
         if (class_exists(\ErnestDefoe\Panels\Model\Chapter::class)) {
-            \ErnestDefoe\Panels\Model\Chapter::saved(fn ($chapter) => PanelsChapters::saved($chapter));
-            \ErnestDefoe\Panels\Model\Chapter::deleted(fn ($chapter) => PanelsChapters::deleted($chapter));
+            \ErnestDefoe\Panels\Model\Chapter::saved(fn ($chapter) => $this->container->make(PanelsChapters::class)->saved($chapter));
+            \ErnestDefoe\Panels\Model\Chapter::deleted(fn ($chapter) => $this->container->make(PanelsChapters::class)->deleted($chapter));
         }
     }
 }

@@ -16,9 +16,13 @@ use Flarum\Discussion\Discussion;
  */
 final class PanelsChapters
 {
-    public static function saved(Chapter $chapter): void
+    public function __construct(private readonly Integrations $integrations)
     {
-        if (! $chapter->discussion_id || ! resolve(Integrations::class)->panels()) {
+    }
+
+    public function saved(Chapter $chapter): void
+    {
+        if (! $chapter->discussion_id || ! $this->integrations->panels()) {
             return;
         }
 
@@ -37,7 +41,7 @@ final class PanelsChapters
         }
     }
 
-    public static function deleted(Chapter $chapter): void
+    public function deleted(Chapter $chapter): void
     {
         if (! $chapter->discussion_id) {
             return;

@@ -33,7 +33,6 @@ use Flarum\Discussion\Event\Saving as DiscussionSaving;
 use Flarum\Extend;
 use Flarum\Post\Event\Saving as PostSaving;
 use Flarum\Post\Post;
-use Flarum\Tags\Event\DiscussionWasTagged;
 use Flarum\User\User;
 
 return [
@@ -98,7 +97,7 @@ return [
             (new Extend\Event())->listen('FoF\\Split\\Events\\DiscussionWasSplit', [MarkWriter::class, 'split']),
         ])
         ->whenExtensionEnabled('flarum-tags', fn () => [
-            (new Extend\Event())->listen(DiscussionWasTagged::class, fn (DiscussionWasTagged $event) => resolve(MarkWriter::class)->retagged($event->discussion)),
+            (new Extend\Event())->listen(\Flarum\Tags\Event\DiscussionWasTagged::class, fn (\Flarum\Tags\Event\DiscussionWasTagged $event) => resolve(MarkWriter::class)->retagged($event->discussion)),
         ]),
 
     // String literals, not class constants: extend.php runs at boot, and a class
