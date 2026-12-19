@@ -161,7 +161,9 @@ app.initializers.add('ernestdefoe/spoiler-shield', () => {
           ),
         !!choice
       ),
-      -10
+      // In a new discussion it is a setting for the discussion, beside Tags and the other settings, before
+      // the "Add" chips and the title field (at -10 it fell after the title, onto a line of its own).
+      4
     );
   });
 

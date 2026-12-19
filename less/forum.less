@@ -56,7 +56,9 @@ html:not(#x-hi) .SpoilerShield-reveal {
   max-width: 100%;
   min-width: 0;
   padding: 6px 12px;
-  border: 1px solid var(--control-color);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--control-color);
   background: var(--body-bg);
   color: var(--text-color);
   font: inherit;
@@ -236,22 +238,33 @@ html:not(#x-hi) .SpoilerShield-progressCard {
 
 // ---- Composer chip ---------------------------------------------------------------
 // Core gives every header li margin-right: -4px; the first 4px here only pays that back.
+// It carries its own 15px to the next item (replacing core's -4px), like Tags' button and the other
+// discussion settings. In a reply it comes straight after the title, which has no space of its own, so
+// there it also pays back the title's -4px. A composer chip before or after it spaces itself.
+// Baseline and line-height: normal keep it on the row's centre line (measured).
 .ComposerBody-header > .item-spoilerShield {
-  margin-inline-start: 16px;
-  vertical-align: middle;
+  margin-inline-end: 15px;
+  vertical-align: baseline;
+}
+
+.ComposerBody-header > .item-title + .item-spoilerShield {
+  margin-inline-start: 19px;
 }
 
 html:not(#x-hi) .SpoilerShield-chip {
+  // Core's .Button is vertical-align: middle, 2px below the row's centre line; 1px above the baseline puts
+  // the 20px chip on FoF Polls' centre line (measured: 0.1px).
+  vertical-align: 1px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   max-width: 260px;
-  padding: 4px 12px;
+  padding: 2px 10px;
   border-radius: 999px;
   background: var(--control-bg);
   color: var(--control-color);
   font-size: 13px;
-  line-height: 20px;
+  line-height: normal;
 
   .Button-label {
     overflow: hidden;
@@ -387,7 +400,9 @@ html:not(#x-hi) .SpoilerShieldPage {
     align-items: center;
     gap: 4px 12px;
     padding: 10px 0;
-    border-bottom: 1px solid var(--control-bg);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--control-bg);
   }
 
   .SpoilerShieldPage-row-title {
