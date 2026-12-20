@@ -63,7 +63,7 @@ html:not(#x-hi) .SpoilerShield-reveal {
   color: var(--text-color);
   font: inherit;
   font-weight: 600;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 
   &:hover,
@@ -168,7 +168,7 @@ html:not(#x-hi) .SpoilerShield-veil--compact {
   // A full veil's pill wraps: "Tap to reveal" gets a line of its own, without a stray dot.
   html:not(#x-hi) .SpoilerShield-veil:not(.SpoilerShield-veil--compact) .SpoilerShield-reveal-tap {
     flex-basis: 100%;
-    padding-left: 22px;
+    padding-inline-start: 22px;
 
     &::before {
       content: none;
@@ -194,7 +194,7 @@ html:not(#x-hi) .SpoilerShield-veil--compact {
 html:not(#x-hi) .SpoilerShield-heroTitle .SpoilerShield-veil {
   max-width: 640px;
   margin: 0 auto;
-  text-align: left;
+  text-align: start;
 }
 
 // Posts hidden only because their discussion is: one line each, the hero says the rest.
@@ -203,7 +203,7 @@ html:not(#x-hi) .Post .SpoilerShield-veil--compact {
 }
 
 .DiscussionListItem-info > .item-spoilerShield {
-  margin-right: 8px;
+  margin-inline-end: 8px;
 }
 
 // ---- Marks on things you may read --------------------------------------------
@@ -327,7 +327,7 @@ html:not(#x-hi) .SpoilerShield-result {
   background: none;
   color: var(--text-color);
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 
   &:hover,
